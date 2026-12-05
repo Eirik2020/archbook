@@ -1,0 +1,16 @@
+Write the manual pages of `archbook` to a directory
+
+Usage: archbook man [OPTIONS] <DIR>
+
+Arguments:
+  <DIR>  Directory for the pages; it is created if it does not exist
+
+Options:
+      --root <DIR>         The crate's root [default: the nearest folder at or above the current one
+                           that holds a Cargo.toml]
+      --src <DIR>          The folder to walk, relative to the root [default: src]
+      --book <DIR>         The book's folder, relative to the root, holding book.toml and
+                           readme-reviews.toml [default: docs]
+      --chapter-dir <DIR>  The folder, in the book's source folder, that holds the mirrored chapters
+                           [default: architecture]
+  -h, --help               Print help

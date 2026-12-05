@@ -1,0 +1,5 @@
+# Outside any crate, and without --root, there is nothing to mirror.
+bin.name = "archbook"
+args = ["check"]
+fs.sandbox = true
+status.code = 2

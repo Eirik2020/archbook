@@ -1,0 +1,3 @@
+[uart]
+"uart/old.rs" = "0"
+"uart/tx.rs" = "0"

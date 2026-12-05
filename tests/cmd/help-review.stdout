@@ -1,0 +1,18 @@
+Record that READMEs were reviewed against their code as it is now
+
+Usage: archbook review [OPTIONS] <MODULES|--all>
+
+Arguments:
+  [MODULES]...  The modules whose READMEs were reviewed, such as `uart`, `link/frame` or
+                `src/uart/README.md`
+
+Options:
+  -a, --all                Every module with a README, such as when starting to use reviews
+      --root <DIR>         The crate's root [default: the nearest folder at or above the current one
+                           that holds a Cargo.toml]
+      --src <DIR>          The folder to walk, relative to the root [default: src]
+      --book <DIR>         The book's folder, relative to the root, holding book.toml and
+                           readme-reviews.toml [default: docs]
+      --chapter-dir <DIR>  The folder, in the book's source folder, that holds the mirrored chapters
+                           [default: architecture]
+  -h, --help               Print help

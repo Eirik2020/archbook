@@ -1,0 +1,21 @@
+[book]
+language = "en"
+src = "src"
+title = "archbook"
+
+[build]
+# archbook makes the chapters of the Architecture part. Without this,
+# `mdbook serve` would make an empty one in place of any chapter that is
+# missing, and archbook would then keep it, because it exists.
+create-missing = false
+# The Architecture chapters include the READMEs in src/.
+extra-watch-dirs = ["../src"]
+
+[output.html]
+git-repository-url = "https://github.com/Eirik2020/archbook"
+# Where GitHub Pages serves the book. Only the "page not found" page needs it.
+site-url = "/archbook/"
+
+# The examples are shell sessions and configuration, not Rust to run.
+[output.html.playground]
+runnable = false

@@ -1,0 +1,4 @@
+# One page for the command and one for each subcommand.
+bin.name = "archbook"
+args = ["man", "pages"]
+fs.sandbox = true

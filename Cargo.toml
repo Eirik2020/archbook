@@ -1,0 +1,55 @@
+[package]
+name = "archbook"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Mirrors a crate's module folders as mdBook chapters that include each folder's README, and flags READMEs whose code changed"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Eirik2020/archbook"
+homepage = "https://eirik2020.github.io/archbook/"
+documentation = "https://docs.rs/archbook"
+readme = "README.md"
+keywords = ["mdbook", "documentation", "architecture", "readme", "rustdoc"]
+categories = ["command-line-utilities", "development-tools"]
+# What is only of use in the repository stays out of the published crate.
+# The module READMEs in src/ stay in: rustdoc includes them.
+include = [
+    "/src/",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+]
+
+[package.metadata.docs.rs]
+# The architecture is in the READMEs of the private modules, so docs.rs
+# shows those too.
+rustdoc-args = ["--document-private-items"]
+
+# The binary has the same name as the library, and `cargo doc` can document
+# only one of them. The library's pages hold the architecture.
+[[bin]]
+name = "archbook"
+doc = false
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
+clap_complete = "4.6.12"
+clap_mangen = "0.3.4"
+proc-macro2 = { version = "1.0.107", default-features = false }
+sha2 = "0.10.9"
+toml = "1.2.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+trycmd = "1.2.1"
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+# Every item has a doc comment, private ones included. CI turns the warning
+# into an error.
+missing_docs_in_private_items = "warn"

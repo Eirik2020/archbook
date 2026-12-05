@@ -1,0 +1,6 @@
+error: the following required arguments were not provided:
+  <MODULES|--all>
+
+Usage: archbook review <MODULES|--all>
+
+For more information, try '--help'.

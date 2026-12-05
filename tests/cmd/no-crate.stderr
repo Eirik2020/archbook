@@ -1,0 +1,1 @@
+error: no Cargo.toml in [..] or above it; run archbook inside a crate, or pass --root

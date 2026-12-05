@@ -1,0 +1,23 @@
+A crate whose README was reviewed before its code changed: `tx.rs` changed,
+`mod.rs` was added and `old.rs` removed. CI fails until `review` answers the
+flag. The chapter, with its text around the include, stays as it was.
+
+```console
+$ archbook check
+? 1
+review: src/uart/README.md: src/uart/mod.rs added, src/uart/tx.rs changed, src/uart/old.rs removed since its last review; check it, and when it is current run: archbook review uart
+
+$ archbook list
+src/
+└── uart/
+    └── README.md  awaiting review: mod.rs added, tx.rs changed, old.rs removed
+
+1 README in 1 module folder: 0 reviewed, 1 awaiting review, 0 without a chapter
+
+$ archbook review src/uart/README.md
+reviewed src/uart/README.md: src/uart/mod.rs added, src/uart/tx.rs changed, src/uart/old.rs removed
+
+$ archbook check
+the book mirrors src, and every README is reviewed
+
+```

@@ -1,0 +1,4 @@
+# The help of `archbook check`. The book's command reference shows this output.
+bin.name = "archbook"
+args = ["check", "--help"]
+env.add.COLUMNS = "100"

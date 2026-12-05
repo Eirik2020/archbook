@@ -1,0 +1,3 @@
+/target
+# The book that `mdbook build docs` makes.
+/docs/book

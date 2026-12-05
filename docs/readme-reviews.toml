@@ -1,0 +1,17 @@
+# Written by `archbook review`: the code each module's README was last
+# reviewed against. A README whose code no longer matches is flagged until it
+# has been reviewed again.
+
+[book]
+"book/chapter.rs" = "56f634f6b923a2b3b1a7f5a24083d4d61dab47050269f593244a796fae1c6009"
+"book/mod.rs" = "b2a214922ea8822235f33b3be89bfb444e32e8569f380df49203fed5bfaaf0d9"
+"book/summary.rs" = "635bf0b59d4312bdc52e151d0a978d2549c2e71429a674e69127301735b32058"
+
+[modules]
+"modules/mod.rs" = "3be531cb471580101f13dcc66c878f9daf3adeba4a17503b5243542ff260e0e0"
+
+[review]
+"review/mod.rs" = "86050f7704f68f89264bcc76c03092d0e01477718bda0368eb5dea8c6d3e6963"
+"review/record.rs" = "ec7f756e2384149957c731768241e6c7645326ba217491751c94880d76725169"
+"review/rustfmt.rs" = "ca8f7df904b0d0b19c8bd5298654daa2876ae6eb718a5ff0a289c0d64336a552"
+"review/tokens.rs" = "6f0938d835ad77a7d2c46dfebc716aeb5fbe5e45869e3a9be1a5169d09e8923e"

@@ -1,0 +1,89 @@
+# Builds the book in docs/ and publishes it with GitHub Pages, together with
+# the rustdoc pages of the source, private items included, which go below
+# `rustdoc/` in the book.
+#
+# A pull request gets the build and its checks, and publishes nothing.
+name: Book
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Allows a run from the Actions tab.
+  workflow_dispatch:
+
+# Only the deploy job gets the permissions that publishing needs.
+permissions:
+  contents: read
+
+# One deployment at a time. A newer one waits for the one in progress. The
+# runs of a pull request publish nothing, so they only wait for each other.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('book-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: false
+
+env:
+  # The checksum is that of the release file for x86_64 Linux, as listed on
+  # the release page of mdBook.
+  MDBOOK_VERSION: 0.5.4
+  MDBOOK_SHA256: 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install mdBook
+        run: |
+          url="https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          curl -sSfL -o mdbook.tar.gz "$url"
+          echo "${MDBOOK_SHA256}  mdbook.tar.gz" | sha256sum --check
+          tar -xzf mdbook.tar.gz -C "$HOME/.cargo/bin"
+          rm mdbook.tar.gz
+          mdbook --version
+      - name: Build the book
+        run: mdbook build docs
+      - name: Check the links
+        # Before the rustdoc pages are added: rustdoc checks its own links.
+        # Only the pages of the book are read, not the files of its theme.
+        # The "page not found" page is left out, because its links only work
+        # where the book is served. Links to the published book, to docs.rs
+        # and to the release tags lead nowhere until the first release, so
+        # they are left out too; the book links to its own pages relatively.
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --include-fragments
+            --exclude-path docs/book/404.html
+            --exclude '^https://eirik2020\.github\.io/archbook/'
+            --exclude '^https://docs\.rs/archbook'
+            --exclude '^https://github\.com/Eirik2020/archbook/(compare|releases)/'
+            README.md CHANGELOG.md 'docs/book/**/*.html'
+      - name: Build the rustdoc pages
+        env:
+          # A broken link between doc comments fails the build. The private
+          # modules are documented, because their pages hold the architecture.
+          RUSTDOCFLAGS: -D warnings --document-private-items
+        run: |
+          cargo doc --locked --no-deps
+          cp -r target/doc docs/book/rustdoc
+          # rustdoc makes no page for the top folder: send visitors on.
+          echo '<meta http-equiv="refresh" content="0; url=archbook/index.html">' > docs/book/rustdoc/index.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: docs/book
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

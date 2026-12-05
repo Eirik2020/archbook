@@ -1,0 +1,25 @@
+Mirror the module folders under src/ as mdBook chapters that include each folder's README.md, and
+flag the READMEs whose code changed since their last review
+
+Usage: archbook [OPTIONS] <COMMAND>
+
+Commands:
+  sync         Create missing chapters and mirror them in SUMMARY.md
+  check        Change nothing; exit with 1 if a chapter or entry is missing, a warning is given, or
+               a README awaits review
+  review       Record that READMEs were reviewed against their code as it is now
+  list         Show the source folder as a tree, with each README and its state
+  completions  Print a script that makes a shell complete `archbook` commands and options
+  man          Write the manual pages of `archbook` to a directory
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+      --root <DIR>         The crate's root [default: the nearest folder at or above the current one
+                           that holds a Cargo.toml]
+      --src <DIR>          The folder to walk, relative to the root [default: src]
+      --book <DIR>         The book's folder, relative to the root, holding book.toml and
+                           readme-reviews.toml [default: docs]
+      --chapter-dir <DIR>  The folder, in the book's source folder, that holds the mirrored chapters
+                           [default: architecture]
+  -h, --help               Print help
+  -V, --version            Print version

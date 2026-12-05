@@ -1,0 +1,1 @@
+review: src/uart/README.md: src/uart/mod.rs added, src/uart/tx.rs changed, src/uart/old.rs removed since its last review; check it, and when it is current run: archbook review uart

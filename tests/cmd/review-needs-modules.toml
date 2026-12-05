@@ -1,0 +1,5 @@
+# review needs the modules that were reviewed, or --all.
+bin.name = "archbook"
+args = ["review"]
+env.add.COLUMNS = "100"
+status.code = 2

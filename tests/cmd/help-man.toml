@@ -1,0 +1,4 @@
+# The help of `archbook man`. The book's command reference shows this output.
+bin.name = "archbook"
+args = ["man", "--help"]
+env.add.COLUMNS = "100"

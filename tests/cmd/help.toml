@@ -1,0 +1,5 @@
+# Without a command, archbook shows its help instead of doing anything.
+bin.name = "archbook"
+args = []
+env.add.COLUMNS = "100"
+status.code = 2

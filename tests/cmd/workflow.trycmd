@@ -1,0 +1,58 @@
+A fresh crate: `check` finds what is missing, `sync` creates it, and the
+READMEs await their first review until `review --all` records them. The
+chapters and `SUMMARY.md` that `sync` writes are in `workflow.out/`.
+
+```console
+$ archbook check
+? 1
+missing docs/src/architecture/link.md
+missing docs/src/architecture/link/frame.md
+missing docs/src/architecture/uart.md
+unlisted architecture/link.md in docs/src/SUMMARY.md
+unlisted architecture/link/frame.md in docs/src/SUMMARY.md
+unlisted architecture/uart.md in docs/src/SUMMARY.md
+warning: src/nodoc: no README.md, so no chapter
+review: src/link/README.md: never reviewed; check it, and when it is current run: archbook review link
+review: src/link/frame/README.md: never reviewed; check it, and when it is current run: archbook review link/frame
+review: src/uart/README.md: never reviewed; check it, and when it is current run: archbook review uart
+
+$ archbook sync
+created docs/src/architecture/link.md
+created docs/src/architecture/link/frame.md
+created docs/src/architecture/uart.md
+listed architecture/link.md in docs/src/SUMMARY.md
+listed architecture/link/frame.md in docs/src/SUMMARY.md
+listed architecture/uart.md in docs/src/SUMMARY.md
+warning: src/nodoc: no README.md, so no chapter
+review: src/link/README.md: never reviewed; check it, and when it is current run: archbook review link
+review: src/link/frame/README.md: never reviewed; check it, and when it is current run: archbook review link/frame
+review: src/uart/README.md: never reviewed; check it, and when it is current run: archbook review uart
+
+$ archbook review --all
+reviewed src/link/README.md: first review
+reviewed src/link/frame/README.md: first review
+reviewed src/uart/README.md: first review
+
+$ archbook check
+? 1
+warning: src/nodoc: no README.md, so no chapter
+
+$ archbook list --files
+src/
+├── lib.rs
+├── link/
+│   ├── README.md      reviewed
+│   ├── frame/
+│   │   ├── README.md  reviewed
+│   │   └── mod.rs
+│   └── mod.rs
+├── nodoc/             no README.md
+│   └── mod.rs
+└── uart/
+    ├── README.md      reviewed
+    ├── mod.rs
+    └── tx.rs
+
+3 READMEs in 4 module folders: 3 reviewed, 0 awaiting review, 0 without a chapter
+
+```

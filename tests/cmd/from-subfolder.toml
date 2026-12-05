@@ -1,0 +1,6 @@
+# Run inside the crate, archbook finds its root by looking upward for Cargo.toml.
+bin.name = "archbook"
+args = ["check"]
+fs.base = "review.in"
+fs.cwd = "review.in/src/uart"
+status.code = 1

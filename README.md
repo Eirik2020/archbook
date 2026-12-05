@@ -55,12 +55,14 @@ archbook review --all    # record every README as reviewed against the code as i
 archbook check           # in CI: fails if a chapter is missing or a README awaits review
 ```
 
-When `check` flags a README, read it, update it if the code outgrew it, and
-record the review:
+When `check` flags a README, it exits with 1, shown as `? 1`. Read the
+README, update it if the code outgrew it, and record the review:
 
 ```console
 $ archbook check
+? 1
 review: src/uart/README.md: src/uart/tx.rs changed since its last review; check it, and when it is current run: archbook review uart
+
 $ archbook review uart
 reviewed src/uart/README.md: src/uart/tx.rs changed
 ```

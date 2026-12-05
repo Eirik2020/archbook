@@ -7,7 +7,7 @@ A README describes how the code in its folder works. When that code
 changes, the README may no longer be true, and nothing else will say so. A
 flag makes the question explicit: `archbook check` fails until someone has
 looked at the README and recorded that it is current. It is a checklist
-item, not a judgement of the text.
+item, not a judgement of the text ([ADR 5](https://eirik2020.github.io/archbook/adr/0005-flag-a-readme-for-review-when-the-code-it-covers-changes.html)).
 
 ## The record
 
@@ -35,7 +35,8 @@ A README is in one of three states:
 ## What counts as a change
 
 The hash of a file is meant to change when its code changes, and not when
-only its comments or its layout do. A file is hashed in three steps:
+only its comments or its layout do ([ADR 6](https://eirik2020.github.io/archbook/adr/0006-hash-code-as-rustfmt-formats-it-without-comments.html)). A file is hashed in three
+steps:
 
 ```text
 file.rs --rustfmt--> formatted text --lexer--> tokens --drop doc attributes--> SHA-256

@@ -81,7 +81,7 @@ impl Summary {
     }
 
     /// Replaces the entries whose links are `managed` with `mirrored`, nested
-    /// by depth.
+    /// by depth ([ADR 4](https://eirik2020.github.io/archbook/adr/0004-rebuild-the-mirrored-entries-of-summary-md-on-every-run.html)).
     ///
     /// The tree goes where the first managed entry was, indented as the
     /// shallowest one was. If there was none, it goes after the last top-level

@@ -21,10 +21,10 @@ A chapter is written once, when it is missing, and never again. Its title,
 and any text above or below the include, are the author's. A run only
 checks that the include line is still there, and warns if it is not, or if
 an include in any chapter below the chapter folder names a file that is
-gone.
+gone ([ADR 3](https://eirik2020.github.io/archbook/adr/0003-leave-a-chapter-to-its-author-once-it-exists.html)).
 
 The README is included rather than copied, so the book always shows the
-README as it is, and there is nothing to keep in step.
+README as it is, and there is nothing to keep in step ([ADR 2](https://eirik2020.github.io/archbook/adr/0002-include-each-module-readme-in-its-chapter-instead-of-copying-it.html)).
 
 ## SUMMARY.md
 
@@ -53,7 +53,8 @@ one level up.
 Rebuilding, rather than inserting what is missing, is what keeps the nesting
 right when a folder gets a README after its children did, and it means a
 renamed chapter title shows in the sidebar on the next run. Nobody needs to
-edit these entries by hand, so nothing is lost when they are rebuilt.
+edit these entries by hand, so nothing is lost when they are rebuilt
+([ADR 4](https://eirik2020.github.io/archbook/adr/0004-rebuild-the-mirrored-entries-of-summary-md-on-every-run.html)).
 
 ## Check mode
 

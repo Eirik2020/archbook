@@ -8,8 +8,13 @@ title = "archbook"
 # `mdbook serve` would make an empty one in place of any chapter that is
 # missing, and archbook would then keep it, because it exists.
 create-missing = false
-# The Architecture chapters include the READMEs in src/.
-extra-watch-dirs = ["../src"]
+# The Architecture chapters include the READMEs in src/, and the Decisions
+# chapter shows the records in adr/.
+extra-watch-dirs = ["../src", "adr"]
+
+# adrlog adds the records to the Decisions chapter.
+[preprocessor.adrlog]
+command = "adrlog mdbook"
 
 [output.html]
 git-repository-url = "https://github.com/Eirik2020/archbook"

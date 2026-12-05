@@ -59,6 +59,8 @@ has changed under it stays as it was until someone notices it is wrong.
 - The [Architecture](architecture/overview.md) part documents archbook
   itself, the way it documents any crate: its chapters are the READMEs of
   archbook's own module folders.
+- The [Decisions](adr.md) part records why archbook works the way it does,
+  with [adrlog](https://github.com/Eirik2020/adrlog-rs).
 - The API documentation of the library is on
   [docs.rs](https://docs.rs/archbook), and for the `main` branch
   [next to this book](https://eirik2020.github.io/archbook/rustdoc/archbook/).

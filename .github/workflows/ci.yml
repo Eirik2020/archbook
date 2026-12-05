@@ -1,6 +1,7 @@
 # Checks every push and pull request: formatting, lints, tests, the oldest
 # supported Rust, the crate as it would be published, and archbook's own
-# documentation, checked by archbook.
+# documentation: its module READMEs, checked by archbook, and its decision
+# records, checked by adrlog.
 name: CI
 
 on:
@@ -27,6 +28,10 @@ jobs:
         run: cargo test --locked
       - name: The architecture chapters and README reviews
         run: cargo run --locked --quiet -- check
+      - name: Install adrlog
+        run: cargo install adrlog --locked
+      - name: The decision records, and the references to them
+        run: adrlog check
       - name: The crate as it would be published
         run: cargo package --locked
 

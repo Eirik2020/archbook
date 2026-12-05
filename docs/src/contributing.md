@@ -16,7 +16,7 @@ cargo install --path .     # installs the `archbook` binary
 cargo test
 ```
 
-There are three kinds of tests:
+There are four kinds of tests:
 
 - **Unit tests** are at the bottom of the file they test, in a `tests`
   module. They cover single functions, such as rebuilding `SUMMARY.md` or
@@ -30,6 +30,15 @@ There are three kinds of tests:
   it, the session runs in a copy of that crate, and the files left behind
   are compared with the `.out/` folder. A `.toml` file is one command, with
   its expected output in `.stdout` and `.stderr`.
+- **The examples in the book and in `README.md`** are tests too.
+  `tests/book.rs` runs every `console` block: each line that starts with `$`
+  is run, and what it prints has to match the lines below it. A line `? 1`
+  right below a command is its exit status when it is not 0, and an empty
+  line ends the output of a command. The examples of a chapter tell one
+  story in the crate of Getting started, so each block runs in that crate
+  as the blocks before it left it; `tests/book.rs` makes the changes to the
+  code that the text between the blocks describes. A chapter with examples
+  that the test does not list fails it.
 
 When the output of a command changes on purpose, rewrite the expected
 output, and read the diff before committing it:
@@ -67,6 +76,27 @@ To read the doc comments as pages, private items included:
 cargo doc --no-deps --document-private-items --open
 ```
 
+## Decisions
+
+A decision about how archbook works gets a record in `docs/adr`, made with
+[adrlog](https://github.com/Eirik2020/adrlog-rs):
+
+```sh
+cargo install adrlog
+adrlog tag list
+adrlog new --no-edit --tags review "Hash only the files that changed"
+```
+
+Pass `--agent` when an AI agent made the decision. A decision that replaces
+an earlier one uses `--supersedes`; the old record is not edited.
+
+Where a comment or a README explains a choice that a record covers, it
+names the record: `See ADR 5.` in a `//` comment, and a link to the
+record's page in the book in a doc comment or a README, as in
+`[ADR 5](https://eirik2020.github.io/archbook/adr/0005-flag-a-readme-for-review-when-the-code-it-covers-changes.html)`.
+`adrlog check` reports a reference to a record that is superseded or does
+not exist.
+
 ## archbook documents itself
 
 archbook's module folders, `src/modules`, `src/book` and `src/review`, each
@@ -101,7 +131,9 @@ The book is in `docs/`, and its chapters are in `docs/src/`. Build it with
 mdbook serve docs --open
 ```
 
-The output goes to `docs/book`, which git ignores.
+The book needs adrlog, whose preprocessor adds the records to the Decisions
+chapter: `cargo install adrlog`. The output goes to `docs/book`, which git
+ignores.
 
 When you change what a command does, update the user guide in the same
 change.
@@ -122,12 +154,15 @@ Every push to `main` and every pull request has to pass:
 - A build with the oldest supported Rust, the `rust-version` in
   `Cargo.toml`.
 - `archbook check` on archbook itself.
+- `adrlog check` on the records in `docs/adr`, and on the references to them
+  in `src/` and `docs/`.
 - `cargo package`, which builds the crate as it would be published.
 - A build of the book and of the rustdoc pages, with warnings as errors.
 - A link check with [lychee](https://lychee.cli.rs/) of the built book,
-  `README.md` and `CHANGELOG.md`. It follows links to other sites too, so
-  it can fail when one of those is down. Run it again before you look for a
-  mistake of your own.
+  `README.md` and `CHANGELOG.md`. Links to the published book are checked
+  against the build, so a link to a record that the same change adds
+  counts. Links to other sites are followed, so the check can fail when one
+  of those is down. Run it again before you look for a mistake of your own.
 
 ## Changelog
 

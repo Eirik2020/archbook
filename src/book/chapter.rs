@@ -13,7 +13,8 @@ pub fn include_line(chapter: &Path, readme: &Path) -> String {
     format!("{{{{#include {}}}}}", relative(folder, readme))
 }
 
-/// The text of a new chapter: a title, and the include line.
+/// The text of a new chapter: a title, and the include line
+/// ([ADR 2](https://eirik2020.github.io/archbook/adr/0002-include-each-module-readme-in-its-chapter-instead-of-copying-it.html)).
 pub fn new_text(title: &str, include: &str) -> String {
     format!("# {title}\n\n{include}\n")
 }

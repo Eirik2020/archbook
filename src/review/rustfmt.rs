@@ -1,5 +1,6 @@
 //! Runs rustfmt on source files as `cargo fmt` would, with the crate's
-//! edition and its `rustfmt.toml`, and hashes what it prints.
+//! edition and its `rustfmt.toml`, and hashes what it prints
+//! ([ADR 6](https://eirik2020.github.io/archbook/adr/0006-hash-code-as-rustfmt-formats-it-without-comments.html)).
 
 use std::ffi::OsString;
 use std::fs;

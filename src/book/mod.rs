@@ -80,6 +80,7 @@ impl Book {
     /// Creates the missing chapters, rebuilds the mirrored entries in
     /// `SUMMARY.md`, and adds what it did and what it found to `report`. In
     /// check mode, it writes nothing and reports what it would have done.
+    /// A chapter that exists is never changed ([ADR 3](https://eirik2020.github.io/archbook/adr/0003-leave-a-chapter-to-its-author-once-it-exists.html)).
     pub fn sync(&self, project: &Project, report: &mut Report) -> Result<(), Error> {
         let check = project.options.check;
         let show = |path: &Path| project.show(path);

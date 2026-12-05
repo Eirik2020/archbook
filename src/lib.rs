@@ -9,7 +9,8 @@
 //! supported interface. Before 1.0, any release may change them.
 //!
 //! The private modules hold the architecture: each one's page is the README
-//! of its folder. The [book](https://eirik2020.github.io/archbook/) has the
+//! of its folder, which is why they are documented here too
+//! ([ADR 7](https://eirik2020.github.io/archbook/adr/0007-document-the-private-modules-whose-readmes-hold-the-architecture.html)). The [book](https://eirik2020.github.io/archbook/) has the
 //! same READMEs as its Architecture part, with an overview of how the parts
 //! fit together.
 

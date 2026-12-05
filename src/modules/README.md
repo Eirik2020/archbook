@@ -21,7 +21,8 @@ its children. Everything that comes later, the chapters, the nesting in
 
 A module's README covers its module file and every `.rs` file directly in
 its folder. Files in a subfolder belong to that subfolder's module, and so
-does a child's module file that sits next to the child's folder:
+does a child's module file that sits next to the child's folder
+([ADR 5](https://eirik2020.github.io/archbook/adr/0005-flag-a-readme-for-review-when-the-code-it-covers-changes.html)):
 
 ```text
 src/link/

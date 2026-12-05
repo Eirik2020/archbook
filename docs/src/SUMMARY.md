@@ -22,6 +22,10 @@
 
 - [Working on archbook](contributing.md)
 
+# Decisions
+
+- [Architecture Decision Records](adr.md)
+
 -----
 
 [Changelog](changelog.md)

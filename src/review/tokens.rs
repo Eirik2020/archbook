@@ -1,5 +1,6 @@
 //! Hashes the tokens of Rust source, leaving out comments and doc comments,
-//! so that a change to either, or to the layout, keeps the hash.
+//! so that a change to either, or to the layout, keeps the hash
+//! ([ADR 6](https://eirik2020.github.io/archbook/adr/0006-hash-code-as-rustfmt-formats-it-without-comments.html)).
 
 use std::fmt::Write as _;
 use std::str::FromStr;

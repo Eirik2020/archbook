@@ -1,4 +1,5 @@
-//! The `archbook` command.
+//! The `archbook` command. Its commands, exit codes and output follow the
+//! conventions of clig.dev ([ADR 8](https://eirik2020.github.io/archbook/adr/0008-follow-the-clig-dev-conventions-for-commands-and-exit-codes.html)).
 
 use std::fs;
 use std::path::PathBuf;
@@ -84,6 +85,7 @@ fn main() -> ExitCode {
 }
 
 /// Runs the command, and returns the exit code: 1 when `check` finds anything.
+/// An error is 2, from `main`.
 fn execute(cli: Cli) -> Result<ExitCode, Error> {
     // The crate to work on; only the commands that need one ask for it.
     let options = |check: bool| -> Result<Options, Error> {

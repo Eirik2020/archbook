@@ -121,6 +121,7 @@ READMEs, `--all` records them all at once:
 ```console
 $ archbook review --all
 reviewed src/uart/README.md: first review
+
 $ archbook check
 the book mirrors src, and every README is reviewed
 ```
@@ -130,10 +131,12 @@ the chapters and `SUMMARY.md`.
 
 ## A change to the code
 
-Now someone changes `src/uart/tx.rs`. `check` notices, and exits with 1:
+Now someone changes `src/uart/tx.rs`. `check` notices, and exits with 1.
+The line `? 1` below a command is its exit status, shown when it is not 0:
 
 ```console
 $ archbook check
+? 1
 review: src/uart/README.md: src/uart/tx.rs changed since its last review; check it, and when it is current run: archbook review uart
 ```
 
@@ -158,11 +161,11 @@ $ archbook list --files
 src/
 ├── lib.rs
 └── uart/
-    ├── README.md  awaiting review: tx.rs changed
+    ├── README.md  reviewed
     ├── mod.rs
     └── tx.rs
 
-1 README in 1 module folder: 0 reviewed, 1 awaiting review, 0 without a chapter
+1 README in 1 module folder: 1 reviewed, 0 awaiting review, 0 without a chapter
 ```
 
 ## Next
